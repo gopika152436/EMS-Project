@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}Employee List{% endblock %}
+
+{% block content %}
+<h2>Employee List</h2>
+
+<!-- Search & Filter -->
+<form method="get">
+  <div class="search-bar">
+    <input type="text" name="q" placeholder="Search name or email..." value="{{ query }}">
+    <select name="dept">
+      <option value="">All Departments</option>
+      {% for dept in departments %}
+      <option value="{{ dept.pk }}" {% if dept_id == dept.pk|stringformat:"s" %}selected{% endif %}>
+        {{ dept.name }}
+      </option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="btn">Search</button>
+    <a href="{% url 'emp_list' %}" class="btn">Reset</a>
+  </div>
+</form>
+
+<div class="top-actions">
+  <span>Total: {{ employees.count }} employee(s)</span>
+  <a href="{% url 'emp_reg' %}" class="btn btn-primary">+ Register Employee</a>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>First Name</th>
+      <th>Last Name</th>
+      <th>Email</th>
+      <th>Phone</th>
+      <th>Department</th>
+      <th>Hire Date</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for emp in employees %}
+    <tr>
+      <td>{{ emp.emp_id }}</td>
+      <td>{{ emp.first_name }}</td>
+      <td>{{ emp.last_name }}</td>
+      <td>{{ emp.email }}</td>
+      <td>{{ emp.phone }}</td>
+      <td>{{ emp.dept.name }}</td>
+      <td>{{ emp.hire_date }}</td>
+      <td>
+        <a href="{% url 'emp_display' emp.pk %}" class="btn btn-sm">View</a>
+        <a href="{% url 'emp_edit' emp.pk %}"    class="btn btn-sm">Edit</a>
+        <a href="{% url 'emp_delete' emp.pk %}"  class="btn btn-sm btn-danger">Delete</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="8">
+        No employees found.
+        <a href="{% url 'emp_reg' %}">Register one?</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

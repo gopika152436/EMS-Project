@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+{% block title %}{{ emp.first_name }} {{ emp.last_name }}{% endblock %}
+
+{% block content %}
+<h2>Employee Profile</h2>
+
+<!-- Basic Info -->
+<div style="background:#fff; border:1px solid #ddd; padding:16px; margin-bottom:16px;">
+  <table style="width:auto; border:none;">
+    <tr>
+      <td style="border:none; padding:4px 16px 4px 0; font-weight:bold;">Employee ID</td>
+      <td style="border:none; padding:4px 0;">{{ emp.emp_id }}</td>
+    </tr>
+    <tr>
+      <td style="border:none; padding:4px 16px 4px 0; font-weight:bold;">Full Name</td>
+      <td style="border:none; padding:4px 0;">{{ emp.first_name }} {{ emp.last_name }}</td>
+    </tr>
+    <tr>
+      <td style="border:none; padding:4px 16px 4px 0; font-weight:bold;">Email</td>
+      <td style="border:none; padding:4px 0;">{{ emp.email }}</td>
+    </tr>
+    <tr>
+      <td style="border:none; padding:4px 16px 4px 0; font-weight:bold;">Phone</td>
+      <td style="border:none; padding:4px 0;">{{ emp.phone }}</td>
+    </tr>
+    <tr>
+      <td style="border:none; padding:4px 16px 4px 0; font-weight:bold;">Department</td>
+      <td style="border:none; padding:4px 0;">{{ emp.dept.name }}</td>
+    </tr>
+    <tr>
+      <td style="border:none; padding:4px 16px 4px 0; font-weight:bold;">Hire Date</td>
+      <td style="border:none; padding:4px 0;">{{ emp.hire_date }}</td>
+    </tr>
+  </table>
+  <br>
+  <a href="{% url 'emp_edit' emp.pk %}"   class="btn btn-primary">Edit</a>
+  &nbsp;
+  <a href="{% url 'emp_delete' emp.pk %}" class="btn btn-danger">Delete</a>
+  &nbsp;
+  <a href="{% url 'emp_list' %}"          class="btn">Back to List</a>
+</div>
+
+<!-- Attendance Records -->
+<h3>Attendance Records (Last 10)</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Check In</th>
+      <th>Check Out</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for a in attendance %}
+    <tr>
+      <td>{{ a.first_date|date:"d M Y H:i" }}</td>
+      <td>{{ a.end_date|date:"d M Y H:i" }}</td>
+      <td>
+        {% if a.status == 'Present' %}
+          <span class="badge badge-green">{{ a.status }}</span>
+        {% elif a.status == 'Absent' %}
+          <span class="badge badge-red">{{ a.status }}</span>
+        {% else %}
+          <span class="badge badge-yellow">{{ a.status }}</span>
+        {% endif %}
+      </td>
+      <td>
+        <a href="{% url 'attendance_edit' a.pk %}" class="btn btn-sm">Edit</a>
+        <a href="{% url 'attendance_delete' a.pk %}" class="btn btn-sm btn-danger">Del</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">No attendance records.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<br>
+
+<!-- Project Assignments -->
+<h3>Project Assignments</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Project</th>
+      <th>Role</th>
+      <th>Assigned Date</th>
+      <th>Work Done</th>
+      <th>Finish Date</th>
+      <th>Remark</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for ep in projects %}
+    <tr>
+      <td>{{ ep.project.project_name }}</td>
+      <td>{{ ep.role }}</td>
+      <td>{{ ep.assigned_date }}</td>
+      <td>{{ ep.work_done|default:"—" }}</td>
+      <td>{{ ep.date_finish|default:"Ongoing" }}</td>
+      <td>{{ ep.remark|default:"—" }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6">No project assignments.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<br>
+
+<!-- Leave History -->
+<h3>Leave History</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Leave Type</th>
+      <th>From</th>
+      <th>To</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for leave in leaves %}
+    <tr>
+      <td>{{ leave.leave_type }}</td>
+      <td>{{ leave.start_date }}</td>
+      <td>{{ leave.end_date }}</td>
+      <td>
+        {% if leave.status == 'Approved' %}
+          <span class="badge badge-green">{{ leave.status }}</span>
+        {% elif leave.status == 'Rejected' %}
+          <span class="badge badge-red">{{ leave.status }}</span>
+        {% else %}
+          <span class="badge badge-yellow">{{ leave.status }}</span>
+        {% endif %}
+      </td>
+      <td>
+        <a href="{% url 'leave_edit' leave.pk %}" class="btn btn-sm">Edit</a>
+        <a href="{% url 'leave_delete' leave.pk %}" class="btn btn-sm btn-danger">Del</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">No leave records.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<br>
+
+<!-- Salary -->
+<h3>Salary Records</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Salary Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for sal in salaries %}
+    <tr>
+      <td>Rs. {{ sal.salary }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="1">No salary records.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

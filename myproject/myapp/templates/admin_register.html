@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Admin Registration{% endblock %}
+
+{% block content %}
+<h2>Admin Registration</h2>
+<p>Create your admin account</p>
+<br>
+
+<div class="form-box">
+  <form method="post">
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+    <div class="form-error">
+      {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+    </div>
+    {% endif %}
+
+    <label>Email Address</label>
+    {{ form.email }}
+    {% if form.email.errors %}
+      <div class="error-msg">{{ form.email.errors.0 }}</div>
+    {% endif %}
+
+    <label>Password</label>
+    {{ form.password }}
+    {% if form.password.errors %}
+      <div class="error-msg">{{ form.password.errors.0 }}</div>
+    {% endif %}
+
+    <label>Confirm Password</label>
+    {{ form.confirm }}
+    {% if form.confirm.errors %}
+      <div class="error-msg">{{ form.confirm.errors.0 }}</div>
+    {% endif %}
+
+    <br><br>
+    <button type="submit" class="btn btn-primary">Create Account</button>
+    &nbsp;
+    <a href="{% url 'admin_login' %}" class="btn">Already have account? Login</a>
+  </form>
+</div>
+{% endblock %}

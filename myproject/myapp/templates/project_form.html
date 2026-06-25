@@ -1,0 +1,42 @@
+  {% extends 'base.html' %}
+  {% block title %}{{ title }}{% endblock %}
+  
+  {% block content %}
+  <h2>{{ title }}</h2>
+  
+  <div class="form-box">
+    <form method="post">
+      {% csrf_token %}
+  
+      {% if form.non_field_errors %}
+      <div class="form-error">
+        {% for e in form.non_field_errors %}{{ e }}{% endfor %}
+      </div>
+      {% endif %}
+  
+      <label>Project Name</label>
+      {{ form.project_name }}
+      {% if form.project_name.errors %}
+        <div class="error-msg">{{ form.project_name.errors.0 }}</div>
+      {% endif %}
+  
+      <label>Start Date</label>
+      {{ form.start_date }}
+  
+      <label>End Date</label>
+      {{ form.end_date }}
+      {% if form.end_date.errors %}
+        <div class="error-msg">{{ form.end_date.errors.0 }}</div>
+      {% endif %}
+  
+      <label>Department</label>
+      {{ form.dept }}
+  
+      <br><br>
+      <button type="submit" class="btn btn-primary">Save</button>
+      &nbsp;
+      <a href="{% url 'project_list' %}" class="btn">Cancel</a>
+    </form>
+  </div>
+  {% endblock %}
+  

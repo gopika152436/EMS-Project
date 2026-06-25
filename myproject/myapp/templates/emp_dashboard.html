@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h2>Dashboard</h2>
+
+<!-- Stat Cards -->
+<div class="stats">
+  <div class="stat">
+    <div class="num">{{ total_employees }}</div>
+    <div class="lbl">Total Employees</div>
+  </div>
+  <div class="stat">
+    <div class="num">{{ total_departments }}</div>
+    <div class="lbl">Departments</div>
+  </div>
+  <div class="stat">
+    <div class="num">{{ total_projects }}</div>
+    <div class="lbl">Projects</div>
+  </div>
+  <div class="stat">
+    <div class="num">{{ pending_leaves }}</div>
+    <div class="lbl">Pending Leaves</div>
+  </div>
+  <div class="stat">
+    <div class="num">{{ present_today }}</div>
+    <div class="lbl">Present Today</div>
+  </div>
+</div>
+
+<!-- Quick Links -->
+<h3>Quick Actions</h3>
+<p>
+  <a href="{% url 'emp_reg' %}"        class="btn btn-primary">+ Register Employee</a>
+  &nbsp;
+  <a href="{% url 'dept_add' %}"       class="btn btn-primary">+ Add Department</a>
+  &nbsp;
+  <a href="{% url 'project_add' %}"    class="btn btn-primary">+ New Project</a>
+  &nbsp;
+  <a href="{% url 'attendance_add' %}" class="btn btn-primary">+ Mark Attendance</a>
+  &nbsp;
+  <a href="{% url 'leave_add' %}"      class="btn btn-primary">+ Apply Leave</a>
+</p>
+
+<br>
+
+<!-- Recent Employees -->
+<h3>Recently Joined Employees</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Department</th>
+      <th>Hire Date</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for emp in recent_employees %}
+    <tr>
+      <td>{{ emp.first_name }} {{ emp.last_name }}</td>
+      <td>{{ emp.email }}</td>
+      <td>{{ emp.dept.name }}</td>
+      <td>{{ emp.hire_date }}</td>
+      <td><a href="{% url 'emp_display' emp.pk %}" class="btn btn-sm">View</a></td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">No employees yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<br>
+
+<!-- Pending Leaves -->
+<h3>Pending Leave Requests</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Employee</th>
+      <th>Leave Type</th>
+      <th>From</th>
+      <th>To</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for leave in recent_leaves %}
+    <tr>
+      <td>{{ leave.employee.first_name }} {{ leave.employee.last_name }}</td>
+      <td>{{ leave.leave_type }}</td>
+      <td>{{ leave.start_date }}</td>
+      <td>{{ leave.end_date }}</td>
+      <td><a href="{% url 'leave_edit' leave.pk %}" class="btn btn-sm">Update</a></td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">No pending leaves.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

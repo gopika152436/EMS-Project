@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Edit Employee{% endblock %}
+
+{% block content %}
+<h2>Edit Employee — {{ emp.first_name }} {{ emp.last_name }}</h2>
+
+<div class="form-box">
+  <form method="post">
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+    <div class="form-error">
+      {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+    </div>
+    {% endif %}
+
+    <label>First Name</label>
+    {{ form.first_name }}
+    {% if form.first_name.errors %}<div class="error-msg">{{ form.first_name.errors.0 }}</div>{% endif %}
+
+    <label>Last Name</label>
+    {{ form.last_name }}
+    {% if form.last_name.errors %}<div class="error-msg">{{ form.last_name.errors.0 }}</div>{% endif %}
+
+    <label>Email</label>
+    {{ form.email }}
+    {% if form.email.errors %}<div class="error-msg">{{ form.email.errors.0 }}</div>{% endif %}
+
+    <label>Phone</label>
+    {{ form.phone }}
+
+    <label>Hire Date</label>
+    {{ form.hire_date }}
+
+    <label>Department</label>
+    {{ form.dept }}
+
+    <br><br>
+    <button type="submit" class="btn btn-primary">Update Employee</button>
+    &nbsp;
+    <a href="{% url 'emp_display' emp.pk %}" class="btn">Cancel</a>
+  </form>
+</div>
+{% endblock %}
